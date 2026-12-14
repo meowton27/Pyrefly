@@ -3,7 +3,7 @@
     [
       {
         "action": ["bg","bgm","lsprite","rsprite"],
-        "data": ["MC_Bedroom.jpg", "dreams.mp3","blank.png","blank.png"]
+        "data": ["MC_Bedroom.webp", "dreams.mp3","blank.png","blank.png"]
       },
       {
         "action": ["ditext"],
@@ -17,7 +17,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepShout.png",
+          "asepShout.webp",
           ["Asep", "Asep"],
           [
             "Time to get up and start the day!",
@@ -27,7 +27,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Artificial_Park.jpg"]
+        "data": ["Artificial_Park.webp"]
       },
       {
         "action": ["ditext"],
@@ -39,10 +39,10 @@
         ]
       },
       {
-        "action": [ "lsprite", "rspirte", "diname", "ditext"],
+        "action": [ "lsprite", "rsprite", "diname", "ditext"],
         "data": [
-          "asepProud.png",
-          "meowtonFix.png",
+          "asepProud.webp",
+          "meowtonFix.webp",
           ["Asep", "Asep"],
           [
             "Hey, Meowton, ready to have some fun today?",
@@ -53,7 +53,7 @@
       {
         "action": ["rsprite", "diname", "ditext", "sfx"],
         "data": [
-          "meowtonFix.png",
+          "meowtonFix.webp",
           ["Meowton", "Meowton"],
           ["purr", "purr"],
           "purr.mp3"
@@ -62,14 +62,14 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepHappy.png",
+          "asepHappy.webp",
           ["Asep", "Asep"],
           ["That's the spirit!", "Semangat!"]
         ]
       },
       {
           "action": ["bg"],
-          "data": ["Playing_Area.jpg"]
+          "data": ["Playing_Area.webp"]
       },
       {
         "action": ["ditext"],
@@ -83,7 +83,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepHappy.png",
+          "asepHappy.webp",
           ["Asep", "Asep"],
           [
             "Meowton, you're the best companion I could ask for. We always have fun together.",
@@ -94,7 +94,7 @@
       {
         "action": ["rsprite", "diname", "ditext", "sfx"],
         "data": [
-          "meowtonFix.png",
+          "meowtonFix.webp",
           ["Meowton", "Meowton"],
           ["purr", "purr"],
           "purr.mp3"
@@ -102,7 +102,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Playing_Area.jpg"]
+        "data": ["Playing_Area.webp"]
       },
       {
         "action": ["ditext"],
@@ -114,10 +114,10 @@
         ]
       },
       {
-        "action": ["lsprite", "rspirte", "diname", "ditext"],
+        "action": ["lsprite", "rsprite", "diname", "ditext"],
         "data": [
-          "asepSurprised.png",
-          "MeowtonGlitch.png",
+          "asepSurprised.webp",
+          "MeowtonGlitch.webp",
           ["Asep", "Asep"],
           [
             "Meowton, what's wrong? Did something happen?",
@@ -127,13 +127,13 @@
       },
       {
         "action": ["rsprite", "diname", "ditext"],
-        "data": ["MeowtonGlitch.png", ["Meowton", "Meowton"], ["...", "..."]]
+        "data": ["MeowtonGlitch.webp", ["Meowton", "Meowton"], ["...", "..."]]
       },
       {
-        "action": ["lsprite", "rspirte", "diname", "ditext"],
+        "action": ["lsprite", "rsprite", "diname", "ditext"],
         "data": [
-          "asepShout.png",
-          "MeowtonGlitch.png",
+          "asepShout.webp",
+          "MeowtonGlitch.webp",
           ["Asep", "Asep"],
           [
             "Meowton, respond! It's me, Asep!",
@@ -157,7 +157,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
+          "asepSeriousSmile.webp",
           ["Asep", "Asep"],
           [
             "Hang in there, Meowton. We'll get you healed up in no time.",
@@ -176,7 +176,7 @@
       },
       {
         "action": ["bg", "bgm", "sfx"],
-        "data": ["Hospital.jpg", "bgm_owl.mp3", "people-talking-in-small-room-6064.mp3"]
+        "data": ["Hospital.webp", "bgm_owl.mp3", "people-talking-in-small-room-6064.mp3"]
       },
       {
         "action": ["ditext"],
@@ -190,7 +190,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepNormal.png",
+          "asepNormal.webp",
           ["Asep", "Asep"],
           [
             "Excuse me, is there a doctor available to treat Meowton?",
@@ -224,7 +224,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepNormal.png",
+          "asepNormal.webp",
           ["Asep", "Asep"],
           [
             "*takes out his phone and reads the notification*",
@@ -243,7 +243,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Waiting_Room.jpg"]
+        "data": ["Waiting_Room.webp"]
       },
       {
         "action": ["ditext"],
@@ -257,7 +257,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "If there's a chance to fix this and save Meowton, I have to take it.",
@@ -267,12 +267,12 @@
       },
       {
         "action": ["lsprite", "diname", "ditext"],
-        "data": ["asepCurious.png", ["Asep", "Asep"], ["hmmm", "hmmm"]]
+        "data": ["asepCurious.webp", ["Asep", "Asep"], ["hmmm", "hmmm"]]
       },
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "Alright, I'll accept the government's invitation and do whatever it takes to stop this virus.",
@@ -306,7 +306,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepNormal.png",
+          "asepNormal.webp",
           ["Asep", "Asep"],
           [
             "Let's see, to communicate with Meowton... I'll start with a simple greeting",
@@ -326,7 +326,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           ["I hope this will work", "Saya berharap ini akan berhasil"]
         ]
@@ -343,7 +343,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepHappy.png",
+          "asepHappy.webp",
           ["Asep", "Asep"],
           [
             "Perfect! Meowton, can you hear me now?",
@@ -354,7 +354,7 @@
       {
         "action": ["rsprite", "diname", "ditext", "sfx"],
         "data": [
-          "meowtonFix.png",
+          "meowtonFix.webp",
           ["Meowton", "Meowton"],
           ["beep beep meow", "beep beep meow"],
           "purr.mp3"
@@ -363,8 +363,8 @@
       {
         "action": ["lsprite", "rsprite", "diname", "ditext"],
         "data": [
-          "asepNormal.png",
-          "meowtonFix.png",
+          "asepNormal.webp",
+          "meowtonFix.webp",
           ["Asep", "Asep"],
           [
             "it seems your voice hasn’t been completely translated by the output to the human language, I need to do something",
@@ -380,7 +380,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepRelieved.png",
+          "asepRelieved.webp",
           ["Asep", "Asep"],
           [
             "Phew, I’m glad you at least can still respond. Time to save you and the world, Meowton!",
@@ -405,7 +405,7 @@
     [
       {
         "action": ["bg", "bgm", "lsprite", "rsprite"],
-        "data": ["Waiting_Room.jpg","dreams.mp3","blank.png","blank.png"]
+        "data": ["Waiting_Room.webp","dreams.mp3","blank.png","blank.png"]
       },
       {
         "action": ["ditext"],
@@ -419,7 +419,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "The government is in a pinch because of this virus outbreak. If Meowton's malfunction is connected to it, then there must be something more to this situation.",
@@ -443,7 +443,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepCurious.png",
+          "asepCurious.webp",
           ["Asep", "Asep"],
           [
             "Py virus... What could be causing this?",
@@ -472,7 +472,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             " It seems like this Py virus is not just affecting artificial pets like Meowton. People are experiencing malfunctions in various aspects of their lives.",
@@ -511,7 +511,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepShout.png",
+          "asepShout.webp",
           ["Asep", "Asep"],
           ["(How do you...?", " (Terkejut) Bagaimana...?"]
         ]
@@ -548,7 +548,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
+          "asepSeriousSmile.webp",
           ["Asep", "Asep"],
           [
             " I may not be a skilled programmer, and didn’t learn well when my parents taught me about programming, but if it means saving Meowton and the world, I'll give it my all",
@@ -568,7 +568,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
+          "asepSeriousSmile.webp",
           ["Asep", "Asep"],
           [
             "Count me in. I'll join your mission to stop the Py virus and find a way to fix Meowton.",
@@ -593,7 +593,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
+          "asepSeriousSmile.webp",
           ["Asep", "Asep"],
           [
             "So I was tested by them huh? If I want to help in this mission, I need to solve this challenge and locate the meeting point to prove that I am worthy",
@@ -630,7 +630,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepProud.png",
+          "asepProud.webp",
           ["Asep", "Asep"],
           [
             "Done! Now I can confidently handle simple deciphering. It's a small step, but it's progress.",
@@ -641,7 +641,7 @@
       {
         "action": ["rsprite", "diname", "ditext", "sfx"],
         "data": [
-          "meowtonFix.png",
+          "meowtonFix.webp",
           ["Meowton", "Meowton"],
           ["purr", "purr"],
           "purr.mp3"
@@ -650,7 +650,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepProud.png",
+          "asepProud.webp",
           ["Asep", "Asep"],
           [
             "Thank you, Meowton. We're in this together.",
@@ -675,7 +675,7 @@
     [
       {
         "action": ["bg","bgm","lsprite","rsprite"],
-        "data": ["Secret_Base.jpg","dreams.mp3","blank.png","blank.png"]
+        "data": ["Secret_Base.webp","dreams.mp3","blank.png","blank.png"]
       },
       {
         "action": ["ditext"],
@@ -689,7 +689,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "So, what's the plan? How do we stop the Py virus?",
@@ -720,7 +720,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "I'll do my best, but I hope I can keep up.",
@@ -730,7 +730,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Virtual_Lab_Morning.jpg"]
+        "data": ["Virtual_Lab_Morning.webp"]
       },
       {
         "action": ["ditext"],
@@ -744,7 +744,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "I need to grasp the logic behind these coding challenges. It's the key to defeating the Py virus.",
@@ -759,7 +759,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "Okay, let's break it down. If the virus exhibits this behavior, it must belong to this type.",
@@ -783,7 +783,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepProud.png",
+          "asepProud.webp",
           ["Asep", "Asep"],
           [
             "Phew! That was tough, but I did it. I can now identify the type of virus based on its behavior.",
@@ -813,7 +813,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "There's definitely someone orchestrating all this. I need to find their digital footprint.",
@@ -846,7 +846,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepCurious.png",
+          "asepCurious.webp",
           ["Asep", "Asep"],
           [
             "Wait, what's this? A hidden message? \"Find the Oracle to unveil the truth\"? This could be a breakthrough!",
@@ -857,7 +857,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepCurious.png",
+          "asepCurious.webp",
           ["Asep", "Asep"],
           ["But who or what is the Oracle?", "Tapi siapa atau apa itu Oracle?"]
         ]
@@ -874,7 +874,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           [
             "Greetings, Asep. I am Iris, an Artificial Intelligence developed to assist you on your journey.",
@@ -885,7 +885,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSurprised.png",
+          "asepSurprised.webp",
           ["Asep", "Asep"],
           ["Iris? You're the Oracle?", " Iris? Anda adalah Oracle?"]
         ]
@@ -893,7 +893,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           [
             "That's correct. I possess vast knowledge and insights that can help us unravel the truth behind the Py virus.",
@@ -904,7 +904,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepHappy.png",
+          "asepHappy.webp",
           ["Asep", "Asep"],
           [
             "I appreciate your assistance, Iris. Together, we'll find the answers we seek.",
@@ -929,7 +929,7 @@
     [
       {
         "action": ["bg","bgm","lsprite","rsprite"],
-        "data": ["Virtual_Lab_Night.jpg","dreams.mp3","blank.png","blank.png"]
+        "data": ["Virtual_Lab_Night.webp","dreams.mp3","blank.png","blank.png"]
       },
       {
         "action": ["ditext"],
@@ -943,7 +943,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "We must keep pushing forward, Iris. There's no time to waste",
@@ -954,7 +954,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           [
             "I believe in your abilities, Asep. Together, we can overcome any challenge.",
@@ -974,7 +974,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "This code snippet seems significant. It might hold clues to the source of the Py virus. We need to freeze it by spamming \"Stop!\" for 10 times",
@@ -987,10 +987,10 @@
         "data": [9]
       },
       {
-        "action": ["lsprite", "rspirte", "diname", "ditext"],
+        "action": ["lsprite", "rsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
-          "irisNormal.png",
+          "asepSeriousSmile.webp",
+          "irisNormal.webp",
           ["Asep", "Asep"],
           [
             "Alright the code is frozen now, it seems we can crack and find data that are related to the virus, Whoa whoa, there are soo many data here, but it says the important stuff is located in the 7th loop",
@@ -1001,7 +1001,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           [
             "Let me assist you in deciphering the code. We can unveil its secrets together.",
@@ -1010,10 +1010,10 @@
         ]
       },
       {
-        "action": ["lsprite", "rspirte", "diname", "ditext"],
+        "action": ["lsprite", "rsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
-          "irisNormal.png",
+          "asepSeriousSmile.webp",
+          "irisNormal.webp",
           ["Asep", "Asep"],
           [
             " I need to design a loop that terminates after the 7th loop. If I can do that, I'll be one step closer to unraveling the mystery.",
@@ -1046,7 +1046,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "Finally! The loop terminates as expected. Now, let's see what insights the code reveals.",
@@ -1057,7 +1057,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           [
             "The code provides us with valuable information. It seems to hint at a hidden location connected to the Py virus. But we need to process the data first",
@@ -1071,7 +1071,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Secret_Location.jpg"]
+        "data": ["Secret_Location.webp"]
       },
       {
         "action": ["ditext"],
@@ -1085,7 +1085,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepNormal.png",
+          "asepNormal.webp",
           ["Asep", "Asep"],
           [
             "I can't help but feel anxious. What awaits us at this hidden location?",
@@ -1096,7 +1096,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           [
             "We must stay focused and trust in our abilities. We're on the right path.",
@@ -1116,7 +1116,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepNormal.png",
+          "asepNormal.webp",
           ["Asep", "Asep"],
           [
             "This place is like a hidden sanctuary. It must hold the answers we seek.",
@@ -1127,7 +1127,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           [
             "There's a data terminal over there. It seems to be the gateway to uncovering the truth.",
@@ -1138,7 +1138,7 @@
   
       {
         "action": ["bg"],
-        "data": ["Underground.jpg"]
+        "data": ["Underground.webp"]
       },
       {
         "action": ["ditext"],
@@ -1169,8 +1169,8 @@
       {
         "action": ["lsprite", "rsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
-          "villainNormal.png",
+          "asepSerious.webp",
+          "villainNormal.webp",
           ["Mastermind", "Mastermind"],
           [
             "Ke Ke Ke, So you've come seeking the truth, Asep. But do you truly have what",
@@ -1181,8 +1181,8 @@
       {
         "action": ["lsprite", "rsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
-          "villainNormal.png",
+          "asepSerious.webp",
+          "villainNormal.webp",
           ["Asep", "Asep"],
           [
             "I will stop you and put an end to the Py virus. Meowton and the world deserve peace.",
@@ -1193,8 +1193,8 @@
       {
         "action": ["lsprite", "rsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
-          "villainNormal.png",
+          "asepSeriousSmile.webp",
+          "villainNormal.webp",
           ["Asep", "Asep"],
           [
             " This is it, Iris. Our fight. I won't back down.",
@@ -1218,7 +1218,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "villainAngry.png",
+          "villainAngry.webp",
           ["Mastermind", "Mastermind"],
           ["How... How could you...?", "Bagaimana... Bagaimana bisa...?"]
         ]
@@ -1230,7 +1230,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
+          "asepSeriousSmile.webp",
           ["Asep", "Asep"],
           [
             " The power of determination and knowledge prevailed. It's over.",
@@ -1241,7 +1241,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           [
             "Now,  let's uncover the mastermind's true identity and put an end to their reign.",
@@ -1257,7 +1257,7 @@
     [
       {
         "action": ["bg","bgm","lsprite","rsprite"],
-        "data": ["Underground_facility3.jpg","dreams.mp3","blank.png","blank.png"]
+        "data": ["Underground_facility3.webp","dreams.mp3","blank.png","blank.png"]
       },
       {
         "action": ["ditext"],
@@ -1271,7 +1271,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepCurious.png",
+          "asepCurious.webp",
           ["Asep", "Asep"],
           [
             "Who is the mastermind behind all of this? Why did they create the Py virus?",
@@ -1282,7 +1282,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           [
             "Let's dig deeper into their files and uncover their motives.",
@@ -1293,7 +1293,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepNormal.png",
+          "asepNormal.webp",
           ["Asep", "Asep"],
           [
             "Here, there is a database, we should retrieve the data inside it",
@@ -1307,7 +1307,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Underground_facility2.jpg"]
+        "data": ["Underground_facility2.webp"]
       },
       {
         "action": ["ditext"],
@@ -1321,7 +1321,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepNormal.png",
+          "asepNormal.webp",
           ["Asep", "Asep"],
           [
             "\"Project Rebirth: Creating a New World Order.\" What does this mean?",
@@ -1332,7 +1332,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisSerious.png",
+          "irisSerious.webp",
           ["Iris", "Iris"],
           [
             "It seems the mastermind sought to manipulate the world through the Py virus, gaining control over AI systems and reshaping society according to their vision.",
@@ -1352,7 +1352,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "We can't face this challenge alone. We need to gather a team of skilled individuals to help us combat the Py virus.",
@@ -1363,7 +1363,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisSmile.png",
+          "irisSmile.webp",
           ["Iris", "Iris"],
           [
             "Together, we'll assemble a force to stand against the mastermind's plans.",
@@ -1373,7 +1373,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Virtual_World.jpg"]
+        "data": ["Virtual_World.webp"]
       },
       {
         "action": ["ditext"],
@@ -1387,7 +1387,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepNormal.png",
+          "asepNormal.webp",
           ["Asep", "Asep"],
           [
             "Excuse me, I've heard of your expertise in programming. We need your help in fighting against the Py virus.",
@@ -1408,7 +1408,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepNormal.png",
+          "asepNormal.webp",
           ["Asep", "Asep"],
           [
             "We’re planning to fight the py virus in the virtual world, are you interested in helping us to end this virus at once. If you don’t mind please show us some of your skill by solving this task",
@@ -1423,7 +1423,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
+          "asepSeriousSmile.webp",
           ["Asep", "Asep"],
           [
             "Your skills are remarkable. We need someone like you on our team.",
@@ -1443,7 +1443,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "Together, we are stronger. Let's continue recruiting and build a powerful resistance.",
@@ -1454,7 +1454,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisSmile.png",
+          "irisSmile.webp",
           ["Iris", "Iris"],
           [
             "With this team, we can face any challenge that comes our way. ",
@@ -1464,7 +1464,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Virtual_Headquarters.jpg"]
+        "data": ["Virtual_Headquarters.webp"]
       },
       {
         "action": ["ditext"],
@@ -1478,7 +1478,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "We have a common goal: to save our companion and the world from the Py virus. Let's support each other and work as a unified force.",
@@ -1518,7 +1518,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "We've gathered the best of the best. Now, let's execute our plan and save Meowton, and the world.",
@@ -1529,7 +1529,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisSerious.png",
+          "irisSerious.webp",
           ["Iris", "Iris"],
           [
             "We're ready, Asep. Let's take down the mastermind and restore peace",
@@ -1545,7 +1545,7 @@
     [
       {
         "action": ["bg","bgm","lsprite","rsprite"],
-        "data": ["Virtual_Headquarters.jpg","dreams.mp3","blank.png","blank.png"]
+        "data": ["Virtual_Headquarters.webp","dreams.mp3","blank.png","blank.png"]
       },
       {
         "action": ["ditext"],
@@ -1559,7 +1559,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "We have studied the mastermind's stronghold extensively from the data we collected. It's time to put our plan into action.",
@@ -1570,7 +1570,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           [
             "We need to find the main server room and disable the Py virus from within.",
@@ -1580,7 +1580,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Stronghold.jpg"]
+        "data": ["Stronghold.webp"]
       },
       {
         "action": ["ditext"],
@@ -1594,7 +1594,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "Remember, we need to be discreet. Let's stick to the plan and stay alert for any security measures",
@@ -1628,7 +1628,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSerious.png",
+          "asepSerious.webp",
           ["Asep", "Asep"],
           [
             "We need to find the correct path through this maze, Iris, let's analyze the options and make the right moves.",
@@ -1639,14 +1639,14 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisNormal.png",
+          "irisNormal.webp",
           ["Iris", "Iris"],
           ["Lets do this", "Ayo lakukan ini"]
         ]
       },
       {
         "action": ["bg"],
-        "data": ["Secret_Base.jpg"]
+        "data": ["Secret_Base.webp"]
       },
       {
         "action": ["ditext"],
@@ -1660,7 +1660,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisSerious.png",
+          "irisSerious.webp",
           ["Iris", "Iris"],
           [
             "ALERT!!! We have to disable those guards to proceed further. Let's outsmart them.",
@@ -1675,7 +1675,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepProud.png",
+          "asepProud.webp",
           ["Asep", "Asep"],
           [
             "Excellent work! We've deactivated the guards. Let's keep moving forward.",
@@ -1695,7 +1695,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepShout.png",
+          "asepShout.webp",
           ["Asep", "Asep"],
           [
             "This is it, the heart of the Py virus. We must disable it to save Meowton and restore balance.",
@@ -1715,7 +1715,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Server_Room.jpg"]
+        "data": ["Server_Room.webp"]
       },
       {
         "action": ["ditext"],
@@ -1729,7 +1729,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
+          "asepSeriousSmile.webp",
           ["Asep", "Asep"],
           [
             "This is the ultimate test of our skills. Let's combine our knowledge and defeat this code together.",
@@ -1739,7 +1739,7 @@
       },
       {
         "action": ["rsprite", "diname", "ditext"],
-        "data": ["irisNormal.png", ["Iris", "Iris"], ["We got this!", "Kita bisa melakukan ini"]]
+        "data": ["irisNormal.webp", ["Iris", "Iris"], ["We got this!", "Kita bisa melakukan ini"]]
       },
       {
         "action": ["battle"],
@@ -1757,7 +1757,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepRelieved.png",
+          "asepRelieved.webp",
           ["Asep", "Asep"],
           [
             "We did it! The Py virus is finally defeated.",
@@ -1774,7 +1774,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Virtual_Headquarters.jpg"]
+        "data": ["Virtual_Headquarters.webp"]
       },
       {
         "action": ["ditext"],
@@ -1808,7 +1808,7 @@
       {
         "action": ["rsprite", "diname", "ditext"],
         "data": [
-          "irisSmile.png",
+          "irisSmile.webp",
           ["Iris", "Iris"],
           ["Good work all", "Kerja bagus Asep dan semuanya"]
         ]
@@ -1816,7 +1816,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepProud.png",
+          "asepProud.webp",
           ["Asep", "Asep"],
           [
             "It was a team effort. We saved Meowton, and we saved the world. But there's still more to be done.",
@@ -1826,7 +1826,7 @@
       },
       {
         "action": ["bg"],
-        "data": ["Archives.jpg"]
+        "data": ["Archives.webp"]
       },
       {
         "action": ["ditext"],
@@ -1840,7 +1840,7 @@
       {
         "action": ["lsprite", "diname", "ditext"],
         "data": [
-          "asepSeriousSmile.png",
+          "asepSeriousSmile.webp",
           ["Asep", "Asep"],
           [
             "Alright it is the time to say hello to Meowton, he has been waiting for a long time, I really missed him",
@@ -1851,8 +1851,8 @@
       {
         "action": ["lsprite", "rsprite", "diname", "ditext"],
         "data": [
-          "asepCurious.png",
-          "MeowtonGlitch.png",
+          "asepCurious.webp",
+          "MeowtonGlitch.webp",
           ["Asep", "Asep"],
           [
             "Meowton... Hello... Hey... Meowton... Why are you stil not responding?",
@@ -1863,7 +1863,7 @@
   
       {
         "action": ["bg", "sfx"],
-        "data": ["tbc.jpg", "ending.mp3"]
+        "data": ["tbc.webp", "ending.mp3"]
       },
   
       {
