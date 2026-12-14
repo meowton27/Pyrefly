@@ -1,33 +1,24 @@
+import React from 'react';
 import './MainMenu.css';
-
-// <div className="bg-[url('./assets/testimg.jpg')]">
+import { preloadImages } from './images';
+import { text } from './uiText';
 
 function MainMenu(props){
-   
-    let bg = "bg-[url('./assets/MainMenu.jpg')]"
-    
-    let screening = bg + " bg-cover w-full h-screen";
+    const lang = props.lang;
+
+    React.useEffect(() =>{
+        preloadImages(["MainMenuCropped1280x765.webp", "MC_Bedroom.webp", "CyberPunkSettings.webp"]);
+    }, []);
 
     return(
-    <div className='MainMenuMainContainer'>
-        <div className= {screening}>
-            <div className="RightRectangle">
-                <div className ="testingmain">
-                    <div className='Pyrefly'>
-                        <h1>{props.lang === 0 ? "PyreFLY" : "PyreFLY"}</h1>
-                    </div>
-
-                    <button className='button_' onClick={() => props.setRoot(1)}>{props.lang === 0 ? "Play!" : "Main!"}</button>
-                    <button className ='button_' onClick={() => props.setRoot(2)}>{props.lang === 0 ? "Settings" : "Pengaturan"}</button>
-                    {/* <button className ='button_' onClick={() => props.setRoot(2)}>{props.lang === 0 ? "About" : "Pengaturan"}</button> */}
-                    {/* <button className ='button_' onClick={() => props.setRoot(2)}>{props.lang === 0 ? "Quit" : "Pengaturan"}</button> */}
-   
-                </div>
-            </div>
-            
-     
+        <div className="Screen MainMenu">
+            <nav className="MenuPanel Panel">
+                <h1 className="Logo MenuLogo">Pyre<span>fly</span></h1>
+                <p className="MenuTagline">{text("tagline", lang)}</p>
+                <button className="Btn Btn-primary MenuButton" onClick={() => props.setRoot(1)}>▶ {text("play", lang)}</button>
+                <button className="Btn MenuButton" onClick={() => props.setRoot(2)}>⚙ {text("settings", lang)}</button>
+            </nav>
         </div>
-    </div>
     )
 }
 

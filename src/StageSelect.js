@@ -1,90 +1,49 @@
+import React from 'react';
 import './StageSelect.css';
+import story from './data/story.json';
+import CHAPTERS from './data/chapters';
+import { imageUrl, preloadImages } from './images';
+import { text } from './uiText';
+
+// the first background of every chapter
+const OPENINGS = story.slice(1).map((steps) => steps[0]["data"][steps[0]["action"].indexOf("bg")]);
+const BATTLES = story.slice(1).map((steps) => steps.filter((step) => step["action"][0] === "battle").length);
 
 function StageSelect(props){
-    let bg = "bg-[url('./assets/MainMenuCropped1280x765.jpg')]"
-    let screening = bg + " bg-cover w-full h-screen";
+    const lang = props.lang;
+    const { setRoot } = props;
 
+    React.useEffect(() => preloadImages(OPENINGS), []);
 
+    // Escape goes back to the main menu
+    React.useEffect(() =>{
+        const onKey = (event) =>{
+            if(event.key === "Escape") setRoot(0);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [setRoot]);
 
     return(
-// {/* <center> */}
-<div className='StageMainContainer'>
-        <div className='justify'>
-            
-            <div className="Darker">
-                <div className= {screening}></div>
+        <div className="Screen Screen-scroll Chapters">
+            <header className="TopBar">
+                <button className="Btn Btn-ghost" onClick={() => setRoot(0)}>‹ {text("back", lang)}</button>
+            </header>
+            <h1 className="PageTitle Chapters-title">{text("chooseChapter", lang)}</h1>
+
+            <div className="ChapterGrid">
+                {CHAPTERS.map((chapter, i) =>
+                    <button key={chapter.number} className="ChapterCard" onClick={() => props.setChapter(i + 1)}>
+                        <img src={imageUrl(chapter.image)} alt=""></img>
+                        <span className="ChapterCard-text">
+                            <span className="Eyebrow">{text("chapter", lang)} {chapter.number}</span>
+                            <strong>{chapter.title}</strong>
+                            <small>{BATTLES[i]} {text(BATTLES[i] === 1 ? "oneBattle" : "battles", lang)}</small>
+                        </span>
+                    </button>
+                )}
             </div>
-
-                <div className="RightRectangle2">
-
-                </div>
-
-
-                    <div className ='ChapterContainer'>
-                        <div className ='Chapter'>
-                            <h1>{props.lang === 0 ? "Chapter" : "Episode"}</h1>
-                        </div>
-                    </div>    
-                        
-                            <div className='ButtonContainer'>
-                                <div className='Chapter1img'>   
-                                </div>
-                                <button className='buttonstage' onClick={() => props.setChapter(1)}>
-                                    <strong>Chapter I</strong> The Calm Before the Storm
-                                </button>
-
-                            </div>
-
-                            <div className='ButtonContainer2'>
-                                <div className='Chapter2img'>
-                                </div>
-                                <button className='buttonstage' onClick={() => props.setChapter(2)}>
-                                    <strong>Chapter II</strong> Unraveling the Mystery
-                                </button>
-                            </div>
-
-                            <div className='ButtonContainer3'>
-                                <div className='Chapter3img'>
-                                </div>
-                                <button className='buttonstage' onClick={() => props.setChapter(3)}>
-                                    <strong>Chapter III</strong> New Companion
-                                </button>
-                            </div>
-
-                            <div className='ButtonContainer4'>
-                                <div className='Chapter4img'>
-                                </div>
-                                <button className='buttonstage' onClick={() => props.setChapter(4)}>
-                                    <strong>Chapter IV</strong> Trials
-                                </button>
-                            </div>
-
-                            <div className='ButtonContainer5'>
-                                <div className='Chapter5img'>
-                                </div>
-                                <button className='buttonstage' onClick={() => props.setChapter(5)}>
-                                    <strong>Chapter V</strong> Unveiling the Truth
-                                </button>
-                            </div>
-
-                            <div className='ButtonContainer6'>
-                                <div className='Chapter6img'>
-                                </div>
-                                <button className='buttonstage' onClick={() => props.setChapter(6)}>
-                                    <strong>Chapter VI</strong> Final Fight
-                                </button>
-                            </div>
-                            
-                        <div className='BackButton'>
-                            <button  onClick={() => props.setRoot(0)}>{props.lang === 0 ? "Back" : "Kembali"}</button>
-                        </div>
-                        
-                    
-                
-            
         </div>
-</div>
-
     )
 }
 

@@ -1,62 +1,79 @@
 import React from 'react';
 import './Settings.css';
+import { text } from './uiText';
 
-function Settings(props){
-    let bg = "bg-[url('./assets/CyberPunkSettings.jpg')]"
-    let screening = bg + " bg-cover w-full h-screen";
-    console.log(props)
-    
-    const [bgmSlide, setBgmSlide] = React.useState(props.bgmvol);
-    const [sfxSlide, setSfxSlide] = React.useState(props.sfxvol);
-    const handleBgmSlide = (x) =>{
-        props.setbgmvol(x.target.value);
-        setBgmSlide(x.target.value);
-    }
-    const handleSfxSlide = (x) =>{
-        props.setsfxvol(x.target.value);
-        setSfxSlide(x.target.value);
-    }
+function Volume({ label, value, onChange, onTest, lang }){
     return(
-        <div className='SettingsMainContainer'>
-
-            <div className='Darker'>
-                <div className={screening}></div>
-            </div>
-
-            <div className='Toprectangle'></div>
-            
-            <div className='SettingsText'>
-                <h1>{props.lang === 0 ? "Settings" : "Pengaturan"}</h1> <br/>
-            </div>
-            
-            <button className="LanguageButton" onClick={props.toggleLanguage}>{props.lang === 0 ? "Language: English" : "Bahasa: Indonesia"}</button> <br/>
-            <button className = "BackMenu" onClick={() => props.setRoot(0)}>{props.lang === 0 ? "Back to Main Menu" : "Kembali ke Main Menu"}</button> <br/>
-            {/* <button className="BGMOWL" onClick={() => props.setbgm("bgm_owl.mp3")}>set bgm owl</button> <br/> */}
-            <button className ="BGMOWL" onClick={() => props.setbgm("perception.mp3")}>test bgm volume</button> <br/>
-            <button className="PlaySFX" onClick={() => props.playsfx("friend-request-14878.mp3")}>test sfx volume</button> <br />
-            
-            
+        <div className="SettingRow">
+            <span className="SettingLabel">{label}</span>
+            <div className="VolumeControl">
                 <input
                     type="range"
-                    value={bgmSlide}
-                    onChange={(value) => handleBgmSlide(value)}
+                    aria-label={label}
+                    value={value}
+                    onChange={(event) => onChange(event.target.value)}
                     min={0.0}
                     max={1.0}
                     step={0.05}
-                    className="bgm-volume-slider"
-                ></input> <br />
-           
+                    style={{ "--fill": `${value * 100}%` }}
+                ></input>
+                <span className="VolumeValue">{Math.round(value * 100)}%</span>
+                <button className="Btn Btn-small" onClick={onTest}>♪ {text("test", lang)}</button>
+            </div>
+        </div>
+    );
+}
 
+function Settings(props){
+    const lang = props.lang;
+    const { setRoot } = props;
+    const [bgmSlide, setBgmSlide] = React.useState(props.bgmvol);
+    const [sfxSlide, setSfxSlide] = React.useState(props.sfxvol);
+    const handleBgmSlide = (value) =>{
+        props.setbgmvol(value);
+        setBgmSlide(value);
+    }
+    const handleSfxSlide = (value) =>{
+        props.setsfxvol(value);
+        setSfxSlide(value);
+    }
 
-            <input
-                type="range"
-                value={sfxSlide}
-                onChange={(value) => handleSfxSlide(value)}
-                min={0.0}
-                max={1.0}
-                step={0.05}
-                className="sfx-volume-slider"
-            ></input>
+    // Escape goes back to the main menu
+    React.useEffect(() =>{
+        const onKey = (event) =>{
+            if(event.key === "Escape") setRoot(0);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [setRoot]);
+
+    const languages = [["English", 0], ["Bahasa Indonesia", 1]];
+    return(
+        <div className="Screen Screen-scroll SettingsPage">
+            <header className="TopBar">
+                <button className="Btn Btn-ghost" onClick={() => setRoot(0)}>‹ {text("back", lang)}</button>
+            </header>
+
+            <section className="SettingsPanel Panel">
+                <h1 className="PageTitle">{text("settings", lang)}</h1>
+
+                <div className="SettingRow">
+                    <span className="SettingLabel">{text("language", lang)}</span>
+                    <div className="Segmented" role="group" aria-label={text("language", lang)}>
+                        {languages.map(([name, value]) =>
+                            <button
+                                key={value}
+                                className={lang === value ? "Segment Segment-on" : "Segment"}
+                                aria-pressed={lang === value}
+                                onClick={() => { if(lang !== value) props.toggleLanguage(); }}
+                            >{name}</button>
+                        )}
+                    </div>
+                </div>
+
+                <Volume label={text("music", lang)} value={bgmSlide} onChange={handleBgmSlide} onTest={() => props.setbgm("perception.mp3")} lang={lang}/>
+                <Volume label={text("effects", lang)} value={sfxSlide} onChange={handleSfxSlide} onTest={() => props.playsfx("friend-request-14878.mp3")} lang={lang}/>
+            </section>
         </div>
     )
 

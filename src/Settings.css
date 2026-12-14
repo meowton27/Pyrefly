@@ -1,139 +1,132 @@
-html, body, div {
-    overflow: hidden;
+.SettingsPage {
+    --page-width: 620px;
+    background-image:
+        linear-gradient(rgba(11, 7, 22, 0.86), rgba(11, 7, 22, 0.94)),
+        url(assets/CyberPunkSettings.webp);
 }
 
-.SettingsMainContainer{
-    overflow-x: hidden;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    /* width: 1270px;
-    height: 765px; */
-    width: 100%;
-    height: 100%;
-    border-color: #2B0B3A;
-    border-width: 10px;
+.SettingsPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: min(620px, calc(100% - 32px));
+    margin: 10px auto calc(28px + env(safe-area-inset-bottom));
+    padding: 30px 30px 34px;
 }
 
-.SettingsText {
-    color: black;
-    position: absolute;
-    top: -60px;
+.SettingRow {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
-.Toprectangle {
-    position: absolute;
-    width: 100%;
-    height: 200px;
-    left: 0px;
-    top: -20px;
-    background: #D9D9D9;
-    opacity: 0.5;
+.SettingLabel {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
-.LanguageButton {
-    font-family: 'Podkova';
+.Segmented {
+    display: flex;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.Segment {
+    flex: 1;
+    min-height: 44px;
+    border-radius: 9px;
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: background 0.15s, color 0.15s;
+}
+
+.Segment:hover {
+    color: var(--text);
+}
+
+.Segment-on {
     color: white;
-    font-size: 48px;
-    position: absolute;
-    top: 35%;
-    left: 10%;
-    font-weight: bold;
+    background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    box-shadow: 0 2px 12px rgba(180, 108, 255, 0.4);
 }
 
-.BackMenu {
-    position: absolute;
-    font-family: 'Podkova';
-    color: white;
-    font-size: 48px;
-    bottom: 20%;
-    left: 10%;
-    font-weight: bold;
+.VolumeControl {
+    display: flex;
+    align-items: center;
+    gap: 14px;
 }
 
-/* //AudioButtons */
-
-.BGMOWL{
-    position: absolute;
-    font-family: 'Podkova';
-    color: white;
-    font-size: 36px;
-    top: 65%;
-    right: 10%;
-    font-weight: bold;
+.VolumeValue {
+    width: 3.2em;
+    text-align: right;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
-.BGM1{
-    position: absolute;
-    font-family: 'Podkova';
-    color: white;
-    font-size: 36px;
-    top: 65%;
-    right: 30%;
-    font-weight: bold;
+/* the slider: filled part in the accent colors */
+.VolumeControl input {
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
 }
 
-.PlaySFX{
-    position: absolute;
-    font-family: 'Podkova';
-    color: white;
-    font-size: 36px;
-    top: 35%;
-    right: 20%;
-    font-weight: bold;
+.VolumeControl input::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2)) 0 / var(--fill) 100% no-repeat, rgba(255, 255, 255, 0.14);
 }
 
-/* //SFX */
-
-.sfx-volume-slider{
-    position: absolute;
-    top: 45%;
-    right: 10%;
-    width: 30%;
-}
-/* Adjust the size of the slider thumb */
-.sfx-volume-slider::-webkit-slider-thumb {
-    height: 16px;
-    width: 16px;
-}
-  
-.sfx-volume-slider::-moz-range-thumb {
-    height: 16px;
-    width: 16px;
-  }
-  
-.sfx-volume-slider::-ms-thumb {
-    height: 16px;
-    width: 16px;
+.VolumeControl input::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.14);
 }
 
-/* //BGM */
-
-.bgm-volume-slider{
-    position: absolute;
-    bottom: 23%;
-    right: 10%;
-    width: 30%;
-}
-/* Adjust the size of the slider thumb */
-.bgm-volume-slider::-webkit-slider-thumb {
-    height: 16px;
-    width: 16px;
-}
-  
-.bgm-volume-slider::-moz-range-thumb {
-    height: 16px;
-    width: 16px;
-  }
-  
-.bgm-volume-slider::-ms-thumb {
-    height: 16px;
-    width: 16px;
+.VolumeControl input::-moz-range-progress {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 
-/* DarkerBackground */
+.VolumeControl input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(180, 108, 255, 0.45);
+}
 
-.Darker{
-    filter: brightness(0.3);
+.VolumeControl input::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(180, 108, 255, 0.45);
+}
+
+@media (max-width: 640px) {
+    .SettingsPanel {
+        width: calc(100% - 24px);
+        padding: 24px 18px 26px;
+    }
+
+    .Segment {
+        font-size: 15px;
+    }
 }

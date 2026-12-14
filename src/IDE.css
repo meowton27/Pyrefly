@@ -1,219 +1,496 @@
-div{
+.Battle {
+    position: fixed;
+    inset: 0;
+    overflow: hidden auto;
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.6fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas:
+        "bar   bar"
+        "brief work"
+        "coach work";
+    gap: 16px 20px;
+    padding: 0 20px calc(20px + env(safe-area-inset-bottom));
+    background:
+        linear-gradient(rgba(9, 5, 20, 0.72), rgba(9, 5, 20, 0.86)),
+        var(--ink) url(assets/IDETestimage.webp) center / cover;
+}
+
+.BattleBar {
+    grid-area: bar;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+}
+
+.BattleBar-title {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.Muted {
+    color: var(--muted);
+}
+
+.Battle ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.Battle ::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background: rgba(180, 108, 255, 0.4);
+}
+
+.Battle ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--font-code);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+h4 {
+    margin-bottom: 4px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ---------- the question ---------- */
+
+.Brief {
+    grid-area: brief;
+    padding: 20px 22px;
+}
+
+.Brief-question {
+    margin: 8px 0 16px;
+    font-size: clamp(17px, 1.3vw, 20px);
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.Example {
+    display: grid;
+    gap: 8px;
+}
+
+.Example pre,
+.Test-body pre:not(.ErrorText) {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(180, 108, 255, 0.5) transparent;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+
+.Example > div {
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Meowton ---------- */
+
+.Coach {
+    grid-area: coach;
+    min-height: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.Coach-cat {
+    flex: none;
+    width: clamp(96px, 9vw, 150px);
+    margin-left: 8px;
+    filter: drop-shadow(0 6px 18px rgba(54, 226, 255, 0.25));
+}
+
+.Coach-bubble {
+    align-self: stretch;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px 12px;
+    border-radius: 14px 14px 14px 4px;
+}
+
+.Coach-bubble p {
+    min-height: 0;
+    overflow-y: auto;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.HintButton {
+    flex: none;
+}
+
+.HintButton {
+    margin-top: 10px;
+}
+
+/* ---------- editor, input and console ---------- */
+
+.Workbench {
+    grid-area: work;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
 }
 
+.Workbench-won {
+    border-color: rgba(73, 234, 163, 0.5);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 30px rgba(73, 234, 163, 0.18);
+}
 
+.Workbench-won::before {
+    background: linear-gradient(90deg, var(--good), var(--accent-2));
+}
 
-.IDE{
-    overflow-x: hidden;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    /* width: 1270px;
-    height: 765px; */
-    width: 100%;
+.Workbench-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px 10px 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.FileTab {
+    font-family: var(--font-code);
+    font-size: 14px;
+    color: var(--accent-2);
+}
+
+.Actions {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.Workbench-editor {
+    flex: 1 1 auto;
+    min-height: 220px;
+    background: #120c22;
+}
+
+.EditorLoading {
+    color: var(--muted);
+}
+
+.Workbench-bottom {
+    flex: 0 0 34%;
+    min-height: 190px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    border-top: 1px solid var(--line);
+}
+
+.PaneTitle {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.InputBox {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    padding: 10px 12px;
+    border-right: 1px solid var(--line);
+}
+
+.InputBox textarea {
+    flex: 1;
+    min-height: 60px;
+    padding: 8px 10px;
+    resize: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-family: var(--font-code);
+    font-size: 15px;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.InputBox small {
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.Console {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 10px 14px;
+    scroll-margin-top: 12px;
+    scroll-margin-bottom: 90px;
+}
+
+.Console-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.Console-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.Console-body p {
+    font-size: 15px;
+}
+
+.ErrorText {
+    color: var(--bad);
+}
+
+.Chip {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--panel-soft);
+}
+
+.Chip-ok {
+    color: #04140d;
+    background: var(--good);
+}
+
+.Chip-error,
+.Chip-timeout {
+    color: #22020b;
+    background: var(--bad);
+}
+
+.Tests {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.Test {
+    border-left: 3px solid var(--good);
+    border-radius: 6px;
+    padding: 6px 10px;
+    background: rgba(73, 234, 163, 0.07);
+}
+
+.Test-failed {
+    border-left-color: var(--bad);
+    background: rgba(255, 107, 143, 0.08);
+}
+
+.Test-head {
+    font-family: var(--font-ui);
+    font-weight: 600;
+}
+
+.Test-mark {
+    display: inline-block;
+    width: 1.3em;
+    color: var(--good);
+}
+
+.Test-failed .Test-mark {
+    color: var(--bad);
+}
+
+.Test-body > div {
+    min-width: 0;
+}
+
+.Test-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    margin-top: 6px;
+}
+
+.Test-body > div:first-child,
+.Test-error {
+    grid-column: 1 / -1;
+}
+
+/* ---------- phone text editor ---------- */
+
+.SimpleEditor {
+    display: flex;
+    flex-direction: column;
     height: 100%;
-    border: #2B0B3A;
-    background-color: gainsboro; 
-    border-color: #2B0B3A;
-    border-width: 10px;
-    display: grid;
-    grid-template-rows: repeat(5,1fr);
-    grid-template-columns: repeat(5,1fr);
-    place-items: center;
-    background: url(assets/IDETestimage.jpg);
-    background-size: cover;
-
 }
 
-/* p,h3 {
-    color: red;
-} */
-
-.IDELaptop{
-    position: absolute;
-    
+.SimpleEditor textarea {
+    flex: 1;
+    width: 100%;
+    padding: 12px;
+    resize: none;
+    border: 0;
+    font-family: var(--font-code);
+    /* anything below 16px makes iPhones zoom in on the box */
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: #120c22;
+    caret-color: var(--accent-2);
 }
 
-.EditorBox {
-    height: 45vh;
-    width: 50vw;
-    position: absolute;
-    left: 20px;
-    top: 3vh;
-    display: grid;
-    grid-row: 2;
+.SymbolBar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 6px 8px;
+    border-top: 1px solid var(--line);
+    background: rgba(0, 0, 0, 0.3);
 }
 
-.UserInputBox{
-    position: absolute;
-    width: 400px;
-    height: 150px;
-    left: 20px;
-    bottom: 5vh;
-    display: grid;
-    grid-row: 5;
-    grid-column: 1;
+.SymbolBar button {
+    flex: none;
+    min-width: 40px;
+    min-height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-family: var(--font-code);
+    font-size: 17px;
+    color: var(--text);
+    background: var(--panel-soft);
 }
 
-textarea {
-    width: 350px;
-    height: 400px;
-    
+/* ---------- one column on phones and tablets ---------- */
+
+@media (max-width: 999px) {
+    .Battle {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas:
+            "bar"
+            "brief"
+            "coach"
+            "work";
+        /* rows as tall as their content: the page scrolls instead of squeezing them */
+        grid-auto-rows: max-content;
+        align-content: start;
+        gap: 12px;
+        padding: 0 12px;
+    }
+
+    .Brief {
+        padding: 16px;
+    }
+
+    .Coach {
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 6px;
+    }
+
+    .Coach-cat {
+        width: 64px;
+        margin-left: 0;
+    }
+
+    .Coach-bubble {
+        flex: 1;
+        margin-bottom: 14px;
+    }
+
+    .Workbench {
+        overflow: visible;
+        margin-bottom: 12px;
+    }
+
+    .Workbench-editor {
+        flex: none;
+        height: 46vh;
+        min-height: 230px;
+    }
+
+    .Workbench-bottom {
+        flex: none;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .InputBox {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .InputBox textarea {
+        min-height: 64px;
+    }
+
+    .Console-body {
+        min-height: 110px;
+        max-height: 55vh;
+    }
+
+    /* the Run and Submit buttons stay at the bottom of the screen, where the thumb is */
+    .Workbench-bar {
+        order: 10;
+        position: sticky;
+        bottom: 0;
+        z-index: 3;
+        border-top: 1px solid var(--line);
+        border-bottom: 0;
+        padding-bottom: calc(10px + env(safe-area-inset-bottom));
+        border-radius: 0 0 14px 14px;
+        background: var(--panel-solid);
+    }
+
+    .FileTab,
+    .Workbench-bar .Kbd {
+        display: none;
+    }
+
+    .Actions {
+        flex: 1;
+        margin: 0;
+    }
+
+    .Actions .Btn {
+        flex: 1;
+    }
+
+    .Test-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
-.ShowHint {
-    /* position: absolute; */
-    background-color: green;
-     
-}
+@media (max-width: 640px) {
+    .BattleBar {
+        gap: 4px;
+    }
 
-.ShowHint {
-    width: 10vw;
-    height: 100px;
-    /* right: 620px;  */
-    /* bottom: 120px; */
-    display: grid;
-    grid-row:5;
-    grid-column: 3;
-    align-items: center;
-    border-radius: 25px;
-    position: relative;
-    bottom: 5vh;
-}
-
-.CompileButton {
-    /* position: absolute; */
-    background-color: white;
-    width: 10vw;
-    height: 100px;
-    display: grid;
-    grid-row: 5;
-    grid-column: 2;
-    bottom: 5vh;
-    left: 15vh;
-    align-items: center;
-    border-radius: 25px;
-    position: relative;
-    /* bottom: 50px; */
-}
-
-.TestSiteChars {
-    position: absolute;
-    bottom: 0;
-    right: 0px;
-    margin: auto;
-    z-index: 0;
-}
-
-img{
-    height: 380px;
-}
-
-.OutputBox{
-    position: absolute;
-    display: grid;
-    grid-column: 4;
-    grid-row: 2;
-    width: 310px;
-    height: 250px;
-}
-
-.OutputTexts{
-    position: absolute;
-    top: 220px;
-    right: 165px;
-    width: 310px;
-    height: 213px;
-    justify-content: center;
-    align-items: center;
-}
-
-
-
-.Questions{
-    position: absolute;
-    bottom: 120px;
-    left: 20px;
-    background-color: white;
-    width: 350px;
-    height: 100px;
-}
-
-.Feedback{
-    position: absolute;
-    right: 150px;
-    top: 1rem;
-    grid-column: 1;
-    grid-row: 2;
-    z-index: -1;
-    display: grid;
-    /* width: 390px; */
-}
-
-.ChangeMode{
-    color: green;
-    position: relative;
-    /* left:20px; */
-    top: -19px;
-    align-items: center;
-    display: grid;
-    grid-row: 1;
-    grid-column: 3;
-    font-size: 25px;
-    background-color: white;
-    border-radius: 10px;
-    width: 250px;
-    height: 50px;
-}
-
-.ChangeModeYes{
-    color: red;
-    position: relative;
-    /* left:20px; */
-    top: -19px;
-    align-items: center;
-    display: grid;
-    grid-row: 1;
-    grid-column: 3;
-    font-size: 25px;
-    background-color: white;
-    border-radius: 10px;
-    width: 250px;
-    height: 50px;
-}
-
-.questionbox{
-    position: absolute;
-    display: grid;
-    left: 20px;
-    top: 10vh;
-    grid-row: 1;
-    grid-column: 1;
-    width: 50%;
-   
-}
-
-p{
-    word-break: normal;
-    white-space: normal;
-}
-
-.ContinueEp{
-    position: relative;
-    color: black;
-    /* bottom: 120px; */
-    /* right: 35%; */
-    display: grid;
-    grid-row: 5;
-    grid-column: 3;
-    align-items: center;
-    bottom: 5vh;
-
-    background-color: white;
-    width: 10vw;
-    height: 100px;
-    border-radius: 20px;
-
+    .BattleBar-title {
+        font-size: 11px;
+    }
 }

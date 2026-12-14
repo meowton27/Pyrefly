@@ -1,8 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import '@fontsource/nunito/latin-500.css';
+import '@fontsource/nunito/latin-500-italic.css';
+import '@fontsource/nunito/latin-700.css';
+import '@fontsource/chakra-petch/latin-500.css';
+import '@fontsource/chakra-petch/latin-600.css';
+import '@fontsource/chakra-petch/latin-700.css';
 import './index.css';
 import App from './App';
-import Test from './test';
 
 const bgm = new Audio()
 const sfx = new Audio()
@@ -10,7 +15,7 @@ const setbgm = (name) =>{
   let bgm_path = require('./assets/' + name);
   bgm.src = bgm_path;
   bgm.loop = true;
-  bgm.play();
+  bgm.play().catch(() => {}); // stopped by the next song or blocked by the browser
 }
 const setbgmvol = (vol) =>{bgm.volume = vol;}
 function getbgmvol(){return bgm.volume;}
@@ -18,7 +23,7 @@ function getbgmvol(){return bgm.volume;}
 const playsfx = (name) =>{
   let sfx_path = require('./assets/' + name);
   sfx.src = sfx_path;
-  sfx.play();
+  sfx.play().catch(() => {});
 }
 const setsfxvol = (vol) =>{sfx.volume = vol;}
 function getsfxvol(){return sfx.volume;}

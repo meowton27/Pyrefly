@@ -1,140 +1,222 @@
-.bg.current {
-    /* background-color: black; */
-    padding: 20px;
-    
-}
-html{
-    z-index: -1;
-}
-
- html,body,div{
-    overflow: hidden;
-
-} 
- html,body{
-    background-color:black;
-} 
-
-.GameMainContainer {
-    overflow: hidden;
+.Story {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    /* width: 1270px;
-    height: 765px; */
-    width: 100%;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--ink) center / cover no-repeat;
+}
+
+/* darker top and bottom so the bar and the text stay readable on bright pictures */
+.Story::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(8, 5, 18, 0.55), transparent 18%, transparent 55%, rgba(8, 5, 18, 0.7));
+    pointer-events: none;
+}
+
+.StoryBar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: calc(10px + env(safe-area-inset-top)) 16px 8px;
+}
+
+.StoryBar-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+.Progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.Progress span {
+    display: block;
     height: 100%;
-    border: #2B0B3A;
-    background-color: gainsboro; 
-    border-color: #2B0B3A;
-    border-width: 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.3s;
+}
+
+.Stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+/* the characters stand behind the bottom of the text box */
+.LeftSprite,
+.RightSprite {
+    position: absolute;
+    bottom: -110px;
+    width: auto;
+    max-width: 46vw;
+    height: min(64vh, calc(100% + 110px));
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
 }
 
 .LeftSprite {
-    position: absolute;
-	bottom: 150px;
-	left: 63px;
-	margin: auto;
-
-
+    left: 6vw;
 }
 
 .RightSprite {
+    right: 6vw;
+}
+
+.Dialogue {
+    z-index: 1;
+    width: min(1100px, calc(100% - 32px));
+    margin: 0 auto calc(18px + env(safe-area-inset-bottom));
+    padding: 26px 30px 14px;
+    cursor: pointer;
+}
+
+.NameTag {
     position: absolute;
-    bottom: 140px;
-    right: 63px;
-    margin: auto;
+    top: -17px;
+    left: 24px;
+    padding: 4px 18px;
+    border-radius: 8px;
+    font-family: var(--font-ui);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: white;
+    background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    box-shadow: 0 4px 14px rgba(180, 108, 255, 0.45);
 }
 
-
-img {
-    width: 350px;
-    top: 50px;
+.DialogueText {
+    min-height: calc(3 * 1.55em);
+    font-size: clamp(18px, 1.55vw, 23px);
+    line-height: 1.55;
+    color: var(--text);
+    animation: textIn 0.25s ease-out;
 }
 
-.TextBoxContainer {
-    position: absolute;
-    bottom: 0;
-    height: 220px;
-    /* width: 1280px;   */
-    width: 100vw;
-    background: rgba(89, 84, 84, 1);
+.Narration {
+    font-style: italic;
+    color: #d9d0f5;
 }
 
-.NameBox {
-    position: absolute;
-    width: 223px;
-    height: 45px;
-    left: 46px;
-    bottom: 160px;
-    background: #D2D2D2;
-    border-radius: 10px 10px 0px 0px;
-    justify-content: center;
+@keyframes textIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
 }
 
-.TextBoxRectangle {
-    position: absolute;
-    /* width: 1200px; */
-    width: 95vw;
-    height: 143px;
-    left: 19px;
-    top: 40px;
-    background: #FFFFFF;
-    border-radius: 25px;
-    
+.Dialogue-foot {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
 }
 
-.Textss{
-    position: absolute;
-    top: 10px;
-    left: 30px;
-    font-size: 25px;
+.NextButton span {
+    animation: nudge 1.2s ease-in-out infinite;
 }
 
-.Advance {
-    position: absolute;
-    bottom: 0px;
-    right: 265px;
-    font-size: 20px;
-    background-color: whitesmoke;
-    border-radius: 10px 10px 0px 0px;
-    width: 190px;
-    text-align: center;
+@keyframes nudge {
+    50% {
+        transform: translateX(3px);
+    }
 }
 
-.End {
-    position: absolute;
-    bottom: 0px;
-    right: 50px;
-    font-size: 20px;
-    background-color: whitesmoke;
-    border-radius: 10px 10px 0px 0px;
-    width: 190px;
-    text-align: center;
+@media (prefers-reduced-motion: reduce) {
+    .DialogueText,
+    .NextButton span {
+        animation: none;
+    }
 }
 
+/* phones held upright */
+@media (max-width: 640px) {
+    .StoryBar {
+        padding-left: 8px;
+        gap: 6px;
+    }
 
-.bg.current {
-    filter: brightness(0.7);
-    position: absolute;
+    .StoryBar-title {
+        font-size: 11px;
+    }
+
+    .LeftSprite,
+    .RightSprite {
+        bottom: -30px;
+        width: 60vw;
+        max-width: none;
+        height: auto;
+    }
+
+    .LeftSprite {
+        left: -5vw;
+    }
+
+    .RightSprite {
+        right: -5vw;
+    }
+
+    .Dialogue {
+        width: calc(100% - 20px);
+        margin-bottom: calc(10px + env(safe-area-inset-bottom));
+        padding: 22px 18px 12px;
+    }
+
+    .NameTag {
+        left: 16px;
+        font-size: 16px;
+    }
+
+    .DialogueText {
+        min-height: calc(6 * 1.5em);
+        font-size: 17px;
+        line-height: 1.5;
+    }
 }
 
-.Speaking{
-    position: absolute;
-    left: 60px;
-    
-    text-align: center;
-    font-weight: bold;
-    font-size: 20px;
-    bottom: 20px;
-}
+/* phones held sideways and other low screens */
+@media (max-height: 560px) and (min-width: 641px) {
+    .StoryBar {
+        padding-top: 6px;
+        padding-bottom: 2px;
+    }
 
-.background{
-    background: url(./assets/Artificial_Park.jpg); 
-    background-size: cover;
-    width: 100%;
-    height: 100%;
-    background-repeat: no-repeat;
-    filter: brightness(0.7);
+    .LeftSprite,
+    .RightSprite {
+        bottom: -60px;
+        height: min(80vh, calc(100% + 60px));
+    }
+
+    .Dialogue {
+        margin-bottom: 8px;
+        padding: 20px 22px 8px;
+    }
+
+    .NameTag {
+        top: -14px;
+        font-size: 15px;
+    }
+
+    .DialogueText {
+        min-height: calc(2 * 1.45em);
+        font-size: 16px;
+        line-height: 1.45;
+    }
+
+    .Dialogue-foot {
+        margin-top: 0;
+    }
 }

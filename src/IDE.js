@@ -1,281 +1,180 @@
-import React, { useRef } from "react";
-import Editor from '@monaco-editor/react';
+import React from "react";
+import CodeEditor from "./CodeEditor";
 import battledata from "./data/battledata.json";
-import axios from "axios";
+import { preparePython, runPython, judgePython } from "./pythonRunner";
+import { text } from "./uiText";
 import "./IDE.css";
-import imagetest from "./assets/meowtonFix.png";
-import imagefeedback from "./assets/TextBoxIDE.png";
+import meowton from "./assets/meowtonFix.webp";
 
+function Output({ value, lang }){
+    return value ? <pre>{value}</pre> : <pre className="Muted">{text("noOutput", lang)}</pre>;
+}
+
+// What the console shows after Run: the program output and any error
+function RunResult({ result, lang }){
+    return(
+        <>
+            {result.status === "error" && <pre className="ErrorText">{result.error}</pre>}
+            {result.status === "timeout" && <pre className="ErrorText">{text("tooSlow", lang)}</pre>}
+            {(result.stdout || result.status === "ok") && <Output value={result.stdout} lang={lang}/>}
+        </>
+    );
+}
+
+// What the console shows after Submit: one row per test case, details for the failed ones
+function JudgeResult({ judged, testcase, expectout, lang }){
+    return(
+        <ol className="Tests">
+            {judged.results.map((result, i) =>
+                <li key={i} className={result.passed ? "Test Test-passed" : "Test Test-failed"}>
+                    <div className="Test-head">
+                        <span className="Test-mark" aria-hidden="true">{result.passed ? "✓" : "✗"}</span>
+                        {text("test", lang)} {i + 1} {text(result.passed ? "passed" : "failed", lang)}
+                        {result.status === "timeout" && <span className="Muted"> · {text("tooSlow", lang)}</span>}
+                    </div>
+                    {!result.passed && <div className="Test-body">
+                        <div><h4>{text("input", lang)}</h4><pre>{testcase[i] || text("noInput", lang)}</pre></div>
+                        <div><h4>{text("expected", lang)}</h4><pre>{expectout[i]}</pre></div>
+                        <div><h4>{text("yourOutput", lang)}</h4><Output value={result.stdout} lang={lang}/></div>
+                        {result.status === "error" && <pre className="ErrorText Test-error">{result.error}</pre>}
+                    </div>}
+                </li>
+            )}
+        </ol>
+    );
+}
 
 function IDE(props){
-    const question = battledata[props.battle]["question"][props.lang];
-    const hint = battledata[props.battle]["hint"][props.lang];
-    const testcase = battledata[props.battle]["testcase"];
-    const expectout = battledata[props.battle]["expectout"];
-    const [testing, setTesting] = React.useState(true);
-    const [value, setValue] = React.useState("");
-    const [input, setInput] = React.useState("");
-    const [output, setOutput] = React.useState(<div className="OutputBox"></div>);
+    const lang = props.lang;
+    const battle = battledata[props.battle];
+    const question = battle["question"][lang];
+    const hint = battle["hint"][lang];
+    const testcase = battle["testcase"];
+    const expectout = battle["expectout"];
 
-    const win = useRef(false);
+    const [code, setCode] = React.useState("# write your code here\n");
+    const [input, setInput] = React.useState(testcase[0]);
+    const [busy, setBusy] = React.useState(false);
+    const [view, setView] = React.useState(null);
+    const [says, setSays] = React.useState(text("sayStart", lang));
+    const [won, setWon] = React.useState(false);
+    const consoleBox = React.useRef(null);
 
-    const handleEditorChange = (value) => {setValue(value);}
-    const toggleTesting = () => {
-        
-        setTesting((prev) => !prev);
-    }
+    // on a phone the console can be below the edge of the screen: bring each new result into view
+    React.useEffect(() =>{
+        if(view) consoleBox.current.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }, [view]);
 
-    const showHint = () =>{
-        setOutput(
-            <div className="OutputBox">
-                <p>{hint}</p>
-            </div>
-        )
-    }
-    
-    const checkTestRun = async (token) =>{
-        const options = {
-            method: 'GET',
-            url: process.env.REACT_APP_RAPID_API_URL + '/' + token,
-            params: {
-                base64_encoded: 'false',
-                fields: '*'
-            },
-            headers: {
-                'X-RapidAPI-Key': process.env.REACT_APP_RAPID_API_KEY,
-                'X-RapidAPI-Host': process.env.REACT_APP_RAPID_API_HOST,
-            },
-        }
+    const work = async (job) =>{
+        if(busy) return;
+        setBusy(true);
+        setView({ kind: "busy", label: "loadingPython" });
+        // only mention the download when Python is not ready yet
+        const slow = setTimeout(() => setSays(text("sayLoading", lang)), 400);
         try{
-            let response = await axios.request(options);
-            let statusId = response.data.status?.id;
-
-            if((statusId === 1)||(statusId === 2)){
-                setTimeout(()=>{
-                    checkTestRun(token);
-                }, 2000)
-                return
-            }else{
-                setOutput(<div className="OutputBox"><p>{response.data.stdout}</p></div>);
-                console.log("got a code verdict!" + statusId);
-                return
-            }
-        }catch (err){
-            console.log("error!", err);
+            await preparePython();
+            clearTimeout(slow);
+            setView({ kind: "busy", label: "running" });
+            await job();
+        }catch(err){
+            console.error(err);
+            clearTimeout(slow);
+            setView(null);
+            setSays(text("sayNoPython", lang));
         }
+        setBusy(false);
     }
 
-    const handleTestRun = () =>{
-        console.log("handle compile triggered with value:");
-        console.log(value);
-        console.log("and input:");
-        console.log(input);
-        const options = {
-            method: 'POST',
-            url: process.env.REACT_APP_RAPID_API_URL,
-            params: {
-                base64_encoded: 'true',
-                fields: '*'
-            },
-            headers: {
-                "content-type": "application/json",
-                "Content-Type": "application/json",
-                'X-RapidAPI-Key': process.env.REACT_APP_RAPID_API_KEY,
-                'X-RapidAPI-Host': process.env.REACT_APP_RAPID_API_HOST,
-            },
-            data: {
-                language_id: 71,
-                source_code: btoa(value),
-                stdin: btoa(input)
-            }
-        }
-        axios.request(options).then((response)=>{
-            const token = response.data.token;
-            checkTestRun(token);
-        }).catch((err) =>{
-            let error = err.response ? err.response.data : err;
-            console.log(err);
-        });
+    const handleRun = () => work(async () =>{
+        const result = await runPython(code, input);
+        setView({ kind: "run", result });
+        setSays(text(result.status === "ok" ? "sayRanOk" : result.status === "error" ? "sayRanError" : "sayTimeout", lang));
+    });
+
+    const handleSubmit = () => work(async () =>{
+        const judged = await judgePython(code, testcase, expectout);
+        setView({ kind: "judge", judged });
+        if(judged.passed) setWon(true);
+        const timedOut = judged.results.some((result) => result.status === "timeout");
+        setSays(text(judged.passed ? "sayWon" : timedOut ? "sayTimeout" : "sayFailed", lang));
+    });
+
+    let status = null;
+    if(view && view.kind === "busy") status = <span className="Chip">{text(view.label, lang)}</span>;
+    if(view && view.kind === "run") status = <span className={`Chip Chip-${view.result.status}`}>{text(view.result.status, lang)}</span>;
+    if(view && view.kind === "judge"){
+        const passedCount = view.judged.results.filter((result) => result.passed).length;
+        status = <span className={view.judged.passed ? "Chip Chip-ok" : "Chip Chip-error"}>{passedCount}/{testcase.length} {text("testsPassed", lang)}</span>;
     }
 
-    const checkJudge = async (token) =>{
-        const options = {
-            method: 'GET',
-            url: process.env.REACT_APP_RAPID_API_URL + '/batch',
-            params: {
-                tokens: token,
-                base64_encoded: 'false',
-                fields: '*'
-            },
-            headers: {
-                'X-RapidAPI-Key': process.env.REACT_APP_RAPID_API_KEY,
-                'X-RapidAPI-Host': process.env.REACT_APP_RAPID_API_HOST,
-            },
-        }
-        try{
-            let response = await axios.request(options);
-            let statusId = response.data.submissions[0].status?.id;
+    return(
+        <div className="Battle">
+            <header className="BattleBar">
+                <button className="Btn Btn-ghost Btn-small" onClick={props.onQuit}>✕ {text("quit", lang)}</button>
+                <span className="Eyebrow BattleBar-title">{props.title}</span>
+                <button className="Btn Btn-ghost Btn-small" onClick={props.endBattle}>{text("skip", lang)} <span aria-hidden="true">»</span></button>
+            </header>
 
-            if((statusId === 1)||(statusId === 2)){
-                setTimeout(()=>{
-                    checkJudge(token);
-                }, 2000)
-                return
-            }else{
-                for(let i=0;i<response.data.submissions.length;i++) console.log(response.data.submissions[i].status?.description);
-                // console.log("got a code verdict!" + statusId);
-                let verdict = "You did it!"
-                let obstacle = -1;
-                for(let i=0;i<response.data.submissions.length;i++) if(response.data.submissions[i].status?.id !== 3){
-                    verdict = response.data.submissions[i].status?.description;
-                    obstacle = i;
-                    break;
-                }
-                if(obstacle === -1){
-                    win.current = true;
-                    setOutput(<div className="OutputBox"><p>{verdict}</p></div>);
-                }
-                else setOutput(
-                    <div className="OutputBox">
-                        <p>{verdict}</p>
-                        <p>Failed Case: {testcase[obstacle]}</p>
-                        <p>Your Answer: {response.data.submissions[obstacle].stdout}</p>
-                        <p>Answer was supposed to be: {expectout[obstacle]}</p>
+            <section className="Brief Panel">
+                <span className="Eyebrow">{text("battle", lang)}</span>
+                <h1 className="Brief-question">{question}</h1>
+                <div className="Example">
+                    <div><h4>{text("input", lang)}</h4><pre>{testcase[0] || text("noInput", lang)}</pre></div>
+                    <div><h4>{text("expected", lang)}</h4><pre>{expectout[0]}</pre></div>
+                </div>
+            </section>
+
+            <section className="Coach">
+                <img className="Coach-cat" src={meowton} alt="Meowton"></img>
+                <div className="Coach-bubble Panel" aria-live="polite">
+                    <p>{says}</p>
+                    <button className="Btn Btn-small HintButton" onClick={() => setSays(hint)}>💡 {text("hint", lang)}</button>
+                </div>
+            </section>
+
+            <section className={won ? "Workbench Panel Workbench-won" : "Workbench Panel"}>
+                <div className="Workbench-bar">
+                    <span className="FileTab">main.py</span>
+                    <span className="Kbd">Ctrl + Enter</span>
+                    <div className="Actions">
+                        <button className="Btn" onClick={handleRun} disabled={busy}>▶ {text("run", lang)}</button>
+                        {won
+                            ? <button className="Btn Btn-go" onClick={props.endBattle}>{text("continue", lang)} <span aria-hidden="true">▸</span></button>
+                            : <button className="Btn Btn-primary" onClick={handleSubmit} disabled={busy}>✓ {text("submit", lang)}</button>}
                     </div>
-                )
-                return
-            }
-        }catch (err){
-            console.log("error!", err);
-        }
-    }
+                </div>
 
-    const handleJudge = () =>{
-        let object_array = [];
-        for(let i=0;i<battledata[props.battle]["testcase"].length;i++){
-            let temp = {
-                language_id: 71,
-                source_code: btoa(value),
-                stdin: btoa(battledata[props.battle]["testcase"][i]),
-                expected_output: btoa(battledata[props.battle]["expectout"][i])
-            };
-            object_array.push(temp);
-        }
-        const options = {
-            method: 'POST',
-            url: process.env.REACT_APP_RAPID_API_URL + '/batch',
-            params: {
-                base64_encoded: 'true',
-                fields: '*'
-            },
-            headers: {
-                "content-type": "application/json",
-                "Content-Type": "application/json",
-                'X-RapidAPI-Key': process.env.REACT_APP_RAPID_API_KEY,
-                'X-RapidAPI-Host': process.env.REACT_APP_RAPID_API_HOST,
-            },
-            data: {
-                submissions: object_array
-            }
-        }
-        axios.request(options).then((response)=>{
-            let token = response.data[0].token;
-            for(let i=1;i<response.data.length;i++) token += ',' + response.data[i].token;
-            checkJudge(token);
-        }).catch((err) =>{
-            let error = err.response ? err.response.data : err;
-            console.log(err);
-        });
-    }
+                <div className="Workbench-editor">
+                    <CodeEditor value={code} onChange={setCode} onRun={handleRun}/>
+                </div>
 
-    if(testing) return(
-        <div className="IDE">
-            <button className="ChangeMode" onClick={toggleTesting}>testing mode: on</button>
+                <div className="Workbench-bottom">
+                    <label className="InputBox">
+                        <span className="PaneTitle">{text("input", lang)}</span>
+                        <textarea
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                            title={text("inputHelp", lang)}
+                            autoCapitalize="off"
+                            autoCorrect="off"
+                            spellCheck={false}
+                        ></textarea>
+                        <small className="Muted">{text("inputHelp", lang)}</small>
+                    </label>
 
-            <div className="questionbox">
-                <p style={{ color: "white"}}>{question}</p>
-            </div>
-
-            <div className="EditorBox">
-                <Editor
-                height="85vh"
-                width={`100%`}
-                language="python"
-                value={value}
-                theme="vs-light"
-                defaultValue="// write your code here"
-                onChange={handleEditorChange}
-            />
-            <br/>    
-            </div>
-
-            <div className="OutputTexts">
-                {output}    
-            </div>
-
-            <div className="Feedback">
-            <img src={imagefeedback}></img>
-            </div>
-
-            <div className="UserInputBox">
-                <h3 style={{ color: "white"}}>Custom input box:</h3>
-                <textarea
-                    className = "input-box"
-                    rows = "5"
-                    value = {input}
-                    onChange = {(e) => setInput(e.target.value)}
-                >
-                </textarea>
-            </div>
-
-            <div className="TestSiteChars">
-                <img src={imagetest}></img>
-            </div>
-            <button className='CompileButton' onClick={handleTestRun}>Test Run!</button>
-            <button className='ShowHint' onClick={showHint}>show hint</button>
-            {/* <button onClick={props.endBattle}>end battle</button> */}
+                    <div className="Console" ref={consoleBox}>
+                        <div className="Console-head"><span className="PaneTitle">{text("console", lang)}</span>{status}</div>
+                        <div className="Console-body" aria-live="polite">
+                            {!view && <p className="Muted">{text("consoleEmpty", lang)}</p>}
+                            {view && view.kind === "busy" && <p className="Muted">{text(view.label, lang)}</p>}
+                            {view && view.kind === "run" && <RunResult result={view.result} lang={lang}/>}
+                            {view && view.kind === "judge" && <JudgeResult judged={view.judged} testcase={testcase} expectout={expectout} lang={lang}/>}
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
-        
     );
-    else return(
-        <div className="IDE">
-            {/* <h1>This is the IDE with battle number {props.battle}</h1> <br/> */}
-            
-            <button className="ChangeModeYes" onClick={toggleTesting}>testing mode: off</button>
-            <div className="questionbox">
-                <p style={{ color: "white"}}>{question}</p>
-            </div>
-
-            <div className="EditorBox">
-                <Editor
-                height="85vh"
-                width={`100%`}
-                language="python"
-                value={value}
-                theme="vs-light"
-                defaultValue="// write your code here"
-                onChange={handleEditorChange}
-                />
-                <br/>
-            </div>
-            <br/>
-       
-            <div className="Feedback">
-                <img src={imagefeedback}></img>
-            </div>
-
-            <div className="OutputTexts">
-                {output}    
-            </div>
-
-            <div className="TestSiteChars">
-                <img src={imagetest}></img>
-            </div>
-            <button className="ContinueEp" onClick={props.endBattle}>Skip!</button>
-            <button className="CompileButton" onClick={handleJudge}>Judge!</button>
-            {win.current ? <button className ="ContinueEp" onClick={props.endBattle}>end battle</button>: <></>}
-        </div>
-    )
 }
 
 export default IDE;
