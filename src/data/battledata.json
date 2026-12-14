@@ -60,7 +60,7 @@
         "question": ["Write a program that takes a string of words as input and searches for the word \"Oracle\" within it. If the word is found, output the position or index of the first occurrence of \"Oracle\" in the string. If the word is not found, output -1","Tuliskan program yang menerima input berupa string yang terdiri dari beberapa kata dan mencari kata \"Oracle\" di dalamnya. Jika kata tersebut ditemukan, tampilkan posisi atau indeks dari kemunculan pertama \"Oracle\" dalam string tersebut. Jika kata tersebut tidak ditemukan, tampilkan -1"],
         "testcase": ["The Oracle is a powerful database system", "I am atomic"],
         "expectout": ["4", "-1"],
-        "hint":["To solve this challenge, you can use the input() function to receive a string input from the user. Split the string into individual words using the split() method. Iterate through the words and compare each word with \"Oracle\" using the if statement. If a match is found, print the position (index + 1) of the word. If no match is found, print a message stating that \"Oracle\" is not present in the string.","Untuk menyelesaikan tantangan ini, Anda dapat menggunakan fungsi input() untuk menerima input berupa string dari pengguna. Pisahkan string menjadi kata-kata individu menggunakan metode split(). Lakukan iterasi melalui kata-kata dan bandingkan setiap kata dengan \"Oracle\" menggunakan pernyataan if. Jika ditemukan kecocokan, cetak posisi (indeks + 1) kata tersebut. Jika tidak ditemukan kecocokan, cetak pesan yang menyatakan bahwa \"Oracle\" tidak ada dalam string tersebut."]
+        "hint":["To solve this challenge, you can use the input() function to receive a string input from the user. Use the find() method to look for \"Oracle\" in the string. It returns the index of the first letter of the word, counting from 0, and returns -1 if the word is not there. Print the result.","Untuk menyelesaikan tantangan ini, Anda dapat menggunakan fungsi input() untuk menerima input berupa string dari pengguna. Gunakan metode find() untuk mencari \"Oracle\" di dalam string. Metode ini mengembalikan indeks huruf pertama dari kata tersebut, dihitung dari 0, dan mengembalikan -1 jika kata tersebut tidak ditemukan. Cetak hasilnya."]
     },
     {
         "battlenum": 9,
@@ -71,29 +71,29 @@
     },
     {
         "battlenum": 10,
-        "question": ["Given an integer, Write a program that loop through this process (add 1 in every loop, then multiply the total by the current loop number","diberikan sebuah integer, buatlah program yang dapat loop dengan proses (tambah 1 di setiap loop, kemudian hasilnya dikalikan dengan total loop saat itu"],
+        "question": ["Given an integer, write a program that repeats this process 7 times: add 1 to the number, then multiply the result by the current loop number (1 to 7)","Diberikan sebuah integer, buatlah program yang mengulang proses ini sebanyak 7 kali: tambahkan 1 pada angka tersebut, kemudian kalikan hasilnya dengan nomor loop saat itu (1 sampai 7)"],
         "testcase": ["5","3"],
         "expectout": ["38899","28819"],
         "hint":["Use for loop, and assignment operator","gunakan perulangan for dan operator assignment"]
     },
     {
         "battlenum": 11,
-        "question": ["Write a program that takes a string as input and replaces each letter with its corresponding ASCII code. This will create a hidden code from the original string.","Tuliskan program yang mengambil sebuah string sebagai input dan menggantikan setiap huruf dengan kode ASCII yang sesuai. Hal ini akan menciptakan sebuah kode tersembunyi dari string asli."],
+        "question": ["Write a program that takes a string as input and replaces each character, including spaces and punctuation, with its corresponding ASCII code, separated by spaces. This will create a hidden code from the original string.","Tuliskan program yang mengambil sebuah string sebagai input dan menggantikan setiap karakter, termasuk spasi dan tanda baca, dengan kode ASCII yang sesuai, dipisahkan dengan spasi. Hal ini akan menciptakan sebuah kode tersembunyi dari string asli."],
         "testcase": ["Hello, world!"],
         "expectout": ["72 101 108 108 111 44 32 119 111 114 108 100 33"],
-        "hint":["To solve this challenge, you can use a loop to iterate through each character of the string. Check if the character is a letter using a conditional statement. If it is a letter, convert it to its ASCII code using the ord() function and append the code to a new string. If it is not a letter, simply append the character as it is. Finally, print the new string with the replaced ASCII codes.","Untuk menyelesaikan tantangan ini, Anda dapat menggunakan perulangan untuk melintasi setiap karakter dari string. Periksa apakah karakter tersebut adalah huruf menggunakan pernyataan kondisional. Jika itu adalah huruf, konversikan ke kode ASCII menggunakan fungsi ord() dan tambahkan kode ke dalam sebuah string baru. Jika bukan huruf, tambahkan karakter tersebut apa adanya. Akhirnya, cetak string baru dengan kode ASCII yang digantikan."]
+        "hint":["To solve this challenge, you can use a loop to iterate through each character of the string. Convert each character to its ASCII code using the ord() function and add the code to a list or a new string. Finally, print all the codes with a space between them.","Untuk menyelesaikan tantangan ini, Anda dapat menggunakan perulangan untuk melintasi setiap karakter dari string. Konversikan setiap karakter ke kode ASCII menggunakan fungsi ord() dan tambahkan kodenya ke dalam sebuah list atau string baru. Akhirnya, cetak semua kode dengan spasi di antaranya."]
     },
     {
         "battlenum": 12,
-        "question": ["Write a program that stores 10 integers in an array and then outputs the sum of the elements at the 2nd and 5th indices.","Tuliskan program yang menyimpan 10 bilangan bulat dalam sebuah array dan kemudian menghasilkan jumlah dari elemen-elemen pada indeks ke-2 dan ke-5."],
+        "question": ["Write a program that takes 10 integers as input, stores them in an array and then outputs the sum of the 2nd and 5th elements.","Tuliskan program yang menerima 10 bilangan bulat sebagai input, menyimpannya dalam sebuah array dan kemudian menghasilkan jumlah dari elemen ke-2 dan ke-5."],
         "testcase": ["1 2 3 4 5 6 7 8 9 10", "2 4 6 8 10 12 14 16 18 20"],
         "expectout": ["7","14"],
-        "hint":["To solve this challenge, you can create an array of 10 integers and assign the values accordingly. Use array indexing to access the elements at the 2nd and 5th indices and calculate their sum. Finally, print the sum.","Untuk menyelesaikan tantangan ini, Anda dapat membuat sebuah array dengan 10 bilangan bulat dan mengisinya dengan nilai-nilai yang sesuai. Gunakan indeks array untuk mengakses elemen-elemen pada indeks ke-2 dan ke-5, kemudian hitung jumlahnya. Akhirnya, cetak hasil jumlah tersebut."]
+        "hint":["To solve this challenge, you can split the input and store the 10 integers in an array. Use array indexing to access the 2nd and 5th elements, remember that the index starts from 0, and calculate their sum. Finally, print the sum.","Untuk menyelesaikan tantangan ini, Anda dapat memisahkan input dan menyimpan 10 bilangan bulat tersebut dalam sebuah array. Gunakan indeks array untuk mengakses elemen ke-2 dan ke-5, ingat bahwa indeks dimulai dari 0, kemudian hitung jumlahnya. Akhirnya, cetak hasil jumlah tersebut."]
     },
     {
         "battlenum": 13,
-        "question": ["Given an integer n, loop starting from 0 to n, and print 'attack' if the number is the multply of 4, print 'block' if the number is multiply of 3, and print 'skill' when the number is multiply of 3 and 4, else just print the n value",
-        "Diberikan sebuah integer n, looplah mulai dari 0 sampai n, print 'attack' jika nilai n adalah kelipatan dari 4, print 'block' jika kelipatan dari 3, print 'skill' jika kelipatan 4 dan 3, selain itu print nilai n"],
+        "question": ["Given an integer n, loop starting from 1 to n, and print 'attack' if the number is a multiple of 4, print 'block' if the number is a multiple of 3, and print 'skill' when the number is a multiple of 3 and 4, else just print the number. Print everything on the same line separated by space",
+        "Diberikan sebuah integer n, looplah mulai dari 1 sampai n, print 'attack' jika angkanya adalah kelipatan dari 4, print 'block' jika kelipatan dari 3, print 'skill' jika kelipatan 4 dan 3, selain itu print angkanya. Cetak semuanya pada baris yang sama dengan jarak spasi"],
         "testcase": ["5","12"],
         "expectout": ["1 2 block attack 5", "1 2 block attack 5 block 7 attack block 10 11 skill"],
         "hint":["You can solve this using if conditional, be careful regarding the order","kamu dapat menggunakan kondisional if, hati hati dengan pengurutan kondisinya"]
@@ -102,7 +102,7 @@
         "battlenum": 14,
         "question": ["There are 2 type of database, given 2 string name, output the name of the database with the least ASCII sum value","Terdapat 2 buah nama database, jika diberikan 2 string nama database tersebut, output nama database dengan jumlah ASCII yang paling sedikit"],
         "testcase": ["Hello.py bebek.py"],
-        "expectout": ["bebek.py"],
+        "expectout": ["Hello.py"],
         "hint":["use a for loop to sum all of the ascii and then compare it","gunakan for loop untuk menjumlahkan asciinya dan bandingan"]
     },
     {
