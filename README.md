@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+# Pyrefly
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Pyrefly is a visual novel that teaches Python. You follow Asep and his robot cat Meowton through a world hit by the Py virus, and every fight is won by writing Python code that passes the test cases.
 
-## Available Scripts
+We made it as a university team project in 2023. It has 6 chapters, 19 coding battles, and can be played in English and Indonesian.
 
-In the project directory, you can run:
+![Story scene with Asep and Iris in the lab](docs/story.webp)
 
-### `npm start`
+![Coding battle with the Python editor and Meowton](docs/battle.webp)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+![Story and battle screens on a phone](docs/phone.webp)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## How to play
 
-### `npm test`
+1. Press **Start**, then **Play**, and pick a chapter. The language and volume are in **Settings**.
+2. Read the story with **Next**, the Space key, or a click on the text box. **Quit** takes you back to the chapter list.
+3. In a battle, read the question and the example, then write your code in the editor.
+4. **Run** (or Ctrl + Enter) runs your code with the text in the **Input** box and shows what it prints in the console. **Hint** asks Meowton for help.
+5. **Submit** checks your code against every test case. A failed test shows its input, the expected output and your output. When all tests pass, press **Continue** to go on with the story.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Run it on your computer
 
-### `npm run build`
+You need [Node.js](https://nodejs.org) 18 or newer.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+npm install
+npm start
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The game opens at http://localhost:3000. There are no API keys or environment variables to set up. You need an internet connection, because Python and the code editor are downloaded from a CDN.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+To make a production build, run `npm run build`. The result is a static site in the `build` folder.
 
-### `npm run eject`
+## How it works
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- **Story:** the whole script is in `src/data/story.json`. Each step lists what changes: the background, a character, the text, the music, or the start of a battle. `src/Game.js` plays the steps in order and loads the next images while you read.
+- **Battles:** the questions, hints and test cases are in `src/data/battledata.json`.
+- **Running Python:** code runs in the browser with [Pyodide](https://pyodide.org), in a background worker (`public/pythonWorker.js`). Code that runs longer than 5 seconds is stopped, so an endless loop does not freeze the game.
+- **Editor:** [Monaco Editor](https://microsoft.github.io/monaco-editor/) on computers, and a simple text box on phones and tablets, which Monaco does not support.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Built with React (Create React App).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Changes since 2023
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Python runs in the browser instead of through the Judge0 API
+- The layout works on phones, tablets and computers
+- Smaller images and music, about 16 MB instead of 60 MB
+- New look for every screen, and a clearer battle screen: Run and Submit buttons, an example for every question, and a result for every test case
+- Python errors are shown in the battle screen
+- Fixed characters that did not appear and battle questions that did not match their answers
 
-## Learn More
+## Team
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- [Nathan](https://github.com/NathanJackyLee)
+- Devan
+- Devin
+- [meowton27](https://github.com/meowton27)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The original repository is [NathanJackyLee/Pyrefly](https://github.com/NathanJackyLee/Pyrefly).
 
-### Code Splitting
+## Art and music
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The art and music were found online through Google in 2023, and we did not write down the original creators. All rights belong to them. If something here is yours and you want credit or want it removed, please open an issue.
